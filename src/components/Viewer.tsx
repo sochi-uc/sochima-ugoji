@@ -52,6 +52,8 @@ function morph(from: Element | null, update: () => void, to?: () => Element | nu
     target = to?.();
     name(target, "shot");
   });
+  // Resizing mid-animation cancels it. The pop-up still opens, so there is nothing to handle.
+  run.ready.catch(() => {});
   run.finished.finally(() => name(target, "")).catch(() => {});
 }
 
