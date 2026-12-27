@@ -1,5 +1,7 @@
 # Sochima Ugoji: portfolio
 
+Live at https://sochima-ugoji.vercel.app. Every push to `main` updates it.
+
 Next.js, TypeScript and Tailwind CSS. Design notes and sources for every claim: `docs/DESIGN.md`.
 
 ```powershell
