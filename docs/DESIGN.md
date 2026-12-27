@@ -1,0 +1,43 @@
+# Portfolio design (27 Dec 2026)
+
+**For:** employers first. A small line in the footer covers project enquiries.
+**Goal:** a recruiter sees what Sochima builds, the proof and the CV within one screen, then contacts them.
+
+## Approach
+Written from scratch in Next.js. Considered and passed on: remixing the free Sawad Framer template (tied to Framer, looks like every other copy, no code to show) and restoring the July 2026 site (different look, half-finished redesign).
+
+- Layout idea from sawad.framer.website: profile card that stays put, icon menu, two-tone headings, two large link blocks.
+- Tool rows with a filter, after aayushbharti.in. Footer after hafiq.dev.
+- Own idea: a follow spot lights the dim half of each heading. Sochima runs stage lighting.
+
+## Colour
+Warm black, cream and one accent, orange. Orange marks what to press or look at. Tool logos are one colour. Red, amber and green appear only inside the Providus example, where they are the ratings. Screenshots keep their own colours. The portrait is a cut-out of IMG_4287-2.jpg on the site orange; only the background and the light it cast on the edges were changed.
+
+## Rules
+- Every claim traces to the 20 Nov 2026 CV, a certificate or a repo. The four home page numbers, checked 27 Dec 2026. Providus is left out of them (Sochima's call):
+  - 12 projects: Finance OS, Accrue, FlowDesk, Project Aura, the TEDxCovenant University site, its countdown bot, Making It Count, Project Ore, Movie Hub, the TC Electrical bot, Countdown Page and this site.
+  - 271 tests: 207 Finance OS + 33 FlowDesk + 31 Accrue. Accrue needs `-p:NuGetAudit=false` until its packages are updated.
+  - 20+ crew and 220+ guests: the CV, TEDxCovenant University entry.
+  - 9 certificates: `src/data/certificates.ts`.
+- 11 Providus report types, in the pop-up and experience: 8 newer and 3 older templates, from the project's status report (Aug 2026) and its passing parity tests. "About half a second" for 1,688 rows is a release build on Sochima's laptop: 0.44 s median, 0.51 s at worst.
+- Providus Bank is named (Sochima's call). Its page has no client data or screenshots, and its example is labelled as made up.
+- No WhatsApp, phone number or blog. The public CV has the phone number removed.
+- The event is written TEDxCovenant University.
+- No em dashes in copy. Reduced motion turns off the spotlight sweep and the moving rows.
+
+## One page
+Projects, certificates and the CV open over the home page in `src/components/Viewer.tsx`. Each has its own address (`/projects/accrue`, `/certificates/autocad`, `/cv`), so links can be shared and the back button closes the pop-up. Any link with `data-view` opens this way.
+
+## Demos
+`public/demos/<slug>.mp4` is the recording and `.webp` is the project image. The steps in `src/data/projects.ts` are timed to the recording, so change both together. Each demo says what it is:
+- Finance OS and FlowDesk: the running apps with sample data. TEDx: the live site.
+- Accrue: live requests to the running API, shown on a page made for the demo.
+- Providus: real output from the formatter on a made-up file, shown on a page made for the demo.
+- Project Aura: an illustrated walkthrough with made-up messages, not a recording of the bot.
+Export video as bt709, limited range. Full range plays too dark in Chrome.
+
+## CV and certificates
+The CV viewer shows `public/images/cv.webp` with the text in `src/data/cv.json` over it. Both come from the PDF, so all three change together. Certificates match LinkedIn. The CFOT and AutoCAD ones are training certificates and are described that way.
+
+## Content lives in
+`src/data/site.ts` (person, numbers, experience, tools), `projects.ts`, `certificates.ts` and `cv.json`.

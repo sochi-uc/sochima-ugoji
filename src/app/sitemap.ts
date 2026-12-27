@@ -1,0 +1,7 @@
+import type { MetadataRoute } from "next";
+import { projects } from "@/data/projects";
+import { siteUrl } from "@/data/site";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: siteUrl }, { url: `${siteUrl}/cv` }, ...projects.map(({ slug }) => ({ url: `${siteUrl}/projects/${slug}` }))];
+}

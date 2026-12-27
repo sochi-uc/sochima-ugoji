@@ -1,0 +1,477 @@
+{
+"width": 1800,
+"height": 2546,
+"lines": [
+[
+"SOCHIMA UGOJI",
+8.48,
+3.8,
+28.27,
+3.19,
+3.7
+],
+[
+"Full Stack Engineer  |  .NET, APIs, Security & AI",
+8.48,
+6.99,
+37.11,
+1.67,
+1.93
+],
+[
+"Full Stack Engineer shipping secure, production-grade .NET 10 and Python systems for financial services. Delivered",
+8.48,
+11.17,
+78.39,
+1.45,
+1.68
+],
+[
+"Providus Bank's RCSA formatter with 100% output parity, built a Sprint Kanban board the team asked to implement, and",
+8.48,
+12.62,
+82.57,
+1.45,
+1.68
+],
+[
+"builds AI tooling with LLMs and pgvector.",
+8.48,
+14.07,
+28.04,
+1.45,
+1.68
+],
+[
+"E X P E R I E N C E",
+8.48,
+16.64,
+11.92,
+1.52,
+1.76
+],
+[
+"PlatView Technologies",
+8.48,
+19.17,
+16.5,
+1.52,
+1.76
+],
+[
+"Mar 2026 – Sep 2026",
+77.79,
+19.28,
+13.74,
+1.38,
+1.6
+],
+[
+"Full Stack Engineer",
+8.48,
+20.69,
+12.45,
+1.38,
+1.6
+],
+[
+"• Built the Providus Bank RCSA Report Formatter in .NET 10, reaching 100% output parity across 5 report families.",
+9.32,
+22.18,
+78.2,
+1.45,
+1.68
+],
+[
+"• Built a Sprint Kanban board on my own initiative; after I presented it, the team asked for it to be implemented.",
+9.32,
+23.87,
+77.62,
+1.45,
+1.68
+],
+[
+"• Studied the build and use of FraudSpect and open-source Tazama, real-time fraud and AML platforms.",
+9.32,
+25.55,
+71.54,
+1.45,
+1.68
+],
+[
+"TEDxCovenant University",
+8.48,
+27.65,
+18.48,
+1.52,
+1.76
+],
+[
+"Jun 2026 – Present",
+79.29,
+27.77,
+12.25,
+1.38,
+1.6
+],
+[
+"Production Lead  |  Part of a 100+ member TEDxCovenant University team, in TED's global TEDx community",
+8.48,
+29.17,
+69.46,
+1.38,
+1.6
+],
+[
+"• Run TED-standard production end to end, leading a 20+ member crew across stage, lighting, camera and AV.",
+9.32,
+30.66,
+76.08,
+1.45,
+1.68
+],
+[
+"• Command show-day execution for 220+ attendees, synchronising lighting, camera and AV cues in real time.",
+9.32,
+32.35,
+74.91,
+1.45,
+1.68
+],
+[
+"• Raise team performance by streamlining backstage coordination and handovers between departments.",
+9.32,
+34.03,
+72.39,
+1.45,
+1.68
+],
+[
+"Novac Payment, Lekki, Lagos",
+8.48,
+36.13,
+21.02,
+1.52,
+1.76
+],
+[
+"Jul 2025 – Sep 2025",
+78.76,
+36.25,
+12.77,
+1.38,
+1.6
+],
+[
+"Backend Engineer Intern",
+8.48,
+37.65,
+16.17,
+1.38,
+1.6
+],
+[
+"• Developed backend REST APIs in .NET and MySQL for core financial platform services.",
+9.32,
+39.14,
+60.31,
+1.45,
+1.68
+],
+[
+"• Reviewed API logic and error handling across feature-based services, reducing errors.",
+9.32,
+40.83,
+59.68,
+1.45,
+1.68
+],
+[
+"• Ran security vulnerability checks on endpoints, lifting coding-standard adherence by ~15%.",
+9.32,
+42.52,
+63.62,
+1.45,
+1.68
+],
+[
+"P R O J E C T S",
+8.48,
+45.09,
+9.55,
+1.52,
+1.76
+],
+[
+"Project Aura: AI Assistant for Telegram  |  Python · PostgreSQL · pgvector · LLMs",
+8.48,
+47.62,
+54.93,
+1.52,
+1.76
+],
+[
+"• Built a pipeline that ingests Telegram chats, scores them with embeddings and sends morning digests.",
+9.32,
+49.25,
+71.37,
+1.45,
+1.68
+],
+[
+"• Added hybrid search (vector + full-text) behind a bot with cited answers and swappable LLM providers.",
+9.32,
+50.94,
+71.95,
+1.45,
+1.68
+],
+[
+"Providus Bank RCSA Report Formatter  |  .NET 10 · Clean Architecture · ClosedXML",
+8.48,
+53.04,
+56.43,
+1.52,
+1.76
+],
+[
+"• Designed a profile-driven engine with auto-detection, Red-Amber-Green formatting and data validation.",
+9.32,
+54.67,
+72.93,
+1.45,
+1.68
+],
+[
+"• Secured uploads with magic-byte checks and 50 MB limits; added Basic Auth and Serilog correlation IDs.",
+9.32,
+56.35,
+72.71,
+1.45,
+1.68
+],
+[
+"Sprint Kanban Board & Live Sprint Review  |  React 19 · Vite · C# API contract",
+8.48,
+58.45,
+53.16,
+1.52,
+1.76
+],
+[
+"• Decomposed a 500+ line monolith into reusable components and data modules with localStorage persistence.",
+9.32,
+60.08,
+76.97,
+1.45,
+1.68
+],
+[
+"• Added optimistic UI updates with a simulated PATCH round trip to a C# Minimal API contract.",
+9.32,
+61.77,
+65.6,
+1.45,
+1.68
+],
+[
+"S K I L L S",
+8.48,
+64.34,
+6.26,
+1.52,
+1.76
+],
+[
+"Languages:  C#, Python, JavaScript, SQL, C, C++, Java, HTML/CSS",
+8.48,
+66.7,
+43.5,
+1.45,
+1.68
+],
+[
+"Backend & APIs:  ASP.NET Core Web API, Minimal APIs, REST (versioning, pagination), Clean Architecture, EF Core",
+8.48,
+68.39,
+77.45,
+1.45,
+1.68
+],
+[
+"Frontend:  React 19, Vite, component architecture, state management",
+8.48,
+70.07,
+48.1,
+1.45,
+1.68
+],
+[
+"Security & Quality:  Secure SDLC, OWASP Top 10, JWT, RBAC, Basic Auth, file-upload validation, Serilog, unit testing",
+8.48,
+71.76,
+78.63,
+1.45,
+1.68
+],
+[
+"Data & AI:  PostgreSQL, pgvector, MySQL, SQLite, LLM integration (Gemini, Groq), embeddings, hybrid search",
+8.48,
+73.45,
+74.54,
+1.45,
+1.68
+],
+[
+"Domain & Tools:  Fintech middleware, fraud & AML monitoring, Docker, Git/GitHub, Postman, Swagger/OpenAPI",
+8.48,
+75.13,
+77.18,
+1.45,
+1.68
+],
+[
+"E D U C A T I O N",
+8.48,
+77.71,
+11.5,
+1.52,
+1.76
+],
+[
+"Covenant University, Ota, Ogun State",
+8.48,
+80.24,
+27.33,
+1.52,
+1.76
+],
+[
+"Sep 2022 – Aug 2027",
+77.96,
+80.35,
+13.57,
+1.38,
+1.6
+],
+[
+"B.Eng. Computer Engineering",
+8.48,
+81.76,
+19.35,
+1.38,
+1.6
+],
+[
+"A C T I V I T I E S & V O L U N T E E R I N G",
+8.48,
+84.26,
+29.6,
+1.52,
+1.76
+],
+[
+"Stage Lighting Engineer & Director:  Hebron Startup Lab, TEDx Covenant University, Google Developer Student Club",
+8.48,
+86.62,
+78.97,
+1.45,
+1.68
+],
+[
+"Volunteer:  Project Million Souls",
+8.48,
+88.3,
+22.13,
+1.45,
+1.68
+],
+[
+"Sports:  Covenant University Course Football Team",
+8.48,
+89.99,
+34.67,
+1.45,
+1.68
+],
+[
+"Lagos, Nigeria",
+8.48,
+9.13,
+9.03,
+1.13,
+1.6
+],
+[
+"sochiugoji@gmail.com",
+19.76,
+9.13,
+14.65,
+1.13,
+1.6
+],
+[
+"linkedin.com/in/sochima-ugoji",
+36.67,
+9.13,
+19.8,
+1.13,
+1.6
+],
+[
+"github.com/sochi-uc",
+58.72,
+9.13,
+13.31,
+1.13,
+1.6
+],
+[
+"•",
+17.52,
+9.13,
+2.24,
+1.13,
+1.6
+],
+[
+"•",
+34.43,
+9.13,
+2.24,
+1.13,
+1.6
+],
+[
+"•",
+56.48,
+9.13,
+2.24,
+1.13,
+1.6
+]
+],
+"links": [
+[
+"mailto:sochiugoji@gmail.com",
+19.76,
+8.91,
+14.67,
+1.43
+],
+[
+"https://www.linkedin.com/in/sochima-ugoji/",
+36.67,
+8.91,
+19.82,
+1.43
+],
+[
+"https://github.com/sochi-uc",
+58.72,
+8.91,
+13.32,
+1.43
+]
+]
+}

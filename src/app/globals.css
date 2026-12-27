@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: #131210;
+  --color-panel: #1c1a17;
+  --color-line: #332f2a;
+  --color-ink: #f5f1ea;
+  --color-soft: #b0a89d;
+  --color-ghost: #6e665c;
+  --color-orange: #f26a35;
+  --color-orange-bright: #ff8a5c;
+  --color-paper: #f5f1ea;
+  --color-paper-line: #ddd5c8;
+  --color-paper-soft: #5b544b;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+@property --sx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 78%;
+}
+
+html {
+  background: #131210;
+  color-scheme: dark;
+}
+
+body {
+  background: #131210;
+  color: #f5f1ea;
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+.on-light :focus-visible,
+.on-light:focus-visible {
+  outline-color: #131210;
+  outline-offset: -5px;
+}
+::selection {
+  background: #f26a35;
+  color: #131210;
+}
+
+@layer components {
+  .display {
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+}
+
+/* Follow spot: a second copy of the word, lit through a round mask. */
+.spot {
+  position: relative;
+  display: inline-block;
+  color: var(--color-ghost);
+}
+.spot-lit {
+  position: absolute;
+  inset: 0;
+  color: var(--color-orange);
+  pointer-events: none;
+  user-select: none;
+  mask-image: radial-gradient(circle 1.5em at var(--sx) 50%, #000 0 58%, transparent 100%);
+  transition: --sx 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.spot-wait .spot-lit {
+  --sx: -40%;
+  transition: none;
+}
+.spot-seen .spot-lit {
+  animation: sweep 1500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes sweep {
+  from {
+    --sx: -40%;
+  }
+}
+
+.rows {
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.row-track {
+  display: flex;
+  width: max-content;
+  animation: slide var(--time) linear infinite;
+}
+.row-back .row-track {
+  animation-direction: reverse;
+}
+.rows:hover .row-track,
+.rows[data-paused="true"] .row-track {
+  animation-play-state: paused;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rows {
+    mask-image: none;
+  }
+  .row-track {
+    width: auto;
+  }
+  .row-track > ul {
+    flex-wrap: wrap;
+  }
+  .row-track > ul[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Things that open over the page */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+/* Focus starts on the heading so screen readers announce it. It is not a control. */
+.viewer h2:focus-visible {
+  outline: none;
+}
+.viewer::backdrop {
+  background: rgb(10 8 5 / 0.82);
+}
+.cv-page {
+  container-type: inline-size;
+}
+::view-transition-group(*) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(shot),
+::view-transition-new(shot) {
+  height: 100%;
+  object-fit: cover;
+}
