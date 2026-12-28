@@ -34,6 +34,7 @@ export const experience = [
       "Built a sprint board on my own initiative. After I presented it, the team asked for it to be implemented.",
       "Studied how FraudSpect and the open-source Tazama platform catch fraud and money laundering in real time.",
     ],
+    see: { href: "/projects/providus-rcsa", label: "Watch the formatter work" },
   },
   {
     org: "TEDxCovenant University",
@@ -44,6 +45,7 @@ export const experience = [
       "Lead a crew of 20+ across stage, lighting, camera and AV.",
       "Run show day for 220+ attendees, synchronising lighting, camera and AV cues in real time.",
     ],
+    see: { href: "/projects/tedxcovenant-university", label: "Walk through the 3D venue" },
   },
   {
     org: "Novac Payment",

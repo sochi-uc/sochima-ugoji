@@ -102,6 +102,15 @@ export function Viewer() {
     pushed.current = false;
   }, [shown]);
 
+  const contact = useCallback(() => {
+    close();
+    // Closing goes back a page, and the browser then restores the old scroll position. Move after that.
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView();
+      document.getElementById("contact-name")?.focus({ preventScroll: true });
+    }, 500);
+  }, [close]);
+
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-view]");
@@ -144,7 +153,7 @@ export function Viewer() {
             </button>
           </header>
           <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" tabIndex={0} role="region" aria-label={view.title}>
-            {view.kind === "project" && <ProjectView key={view.item.slug} project={view.item} />}
+            {view.kind === "project" && <ProjectView key={view.item.slug} project={view.item} onNext={() => go(view.after, true)} onContact={contact} />}
             {view.kind === "certificate" && <CertificateView certificate={view.item} />}
             {view.kind === "cv" && <CvView />}
           </div>
@@ -154,9 +163,11 @@ export function Viewer() {
   );
 }
 
-function ProjectView({ project }: { project: Project }) {
+function ProjectView({ project, onNext, onContact }: { project: Project; onNext: () => void; onContact: () => void }) {
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return (
-    <div className="grid gap-x-12 gap-y-10 p-5 pb-14 sm:p-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+    <div className="p-5 pb-14 sm:p-8">
+    <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
       <div className="min-w-0 lg:sticky lg:top-8 lg:self-start">
         <Demo project={project} />
       </div>
@@ -197,6 +208,24 @@ function ProjectView({ project }: { project: Project }) {
         <p className="mt-9 border-t border-line pt-5 text-sm text-soft">
           {project.kind}. Built with {project.stack.join(", ")}.
         </p>
+      </div>
+    </div>
+      <div className="mt-10 grid gap-5 border-t border-line pt-8 sm:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+        <button type="button" onClick={onNext} className="group flex items-center gap-5 rounded-3xl bg-line p-4 text-left transition-colors hover:bg-ink hover:text-bg">
+          <span className="relative block aspect-[8/5] w-28 shrink-0 overflow-hidden rounded-xl sm:w-44">
+            <Image src={`/demos/${next.slug}.webp`} alt="" fill sizes="180px" className="object-cover" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold">Next project</span>
+            <span className="mt-1 block text-xl font-bold leading-tight">{next.name}</span>
+            <span className="mt-1 hidden leading-snug sm:block">{next.line}</span>
+          </span>
+          <ArrowRight aria-hidden="true" className="mr-2 shrink-0 transition-transform group-hover:translate-x-1 max-sm:hidden" />
+        </button>
+        <button type="button" onClick={onContact} className="group flex min-h-24 items-end justify-between gap-4 rounded-3xl bg-orange p-6 text-left text-xl font-bold leading-tight text-bg transition-colors hover:bg-orange-bright">
+          Hiring for work like this?
+          <ArrowUpRight aria-hidden="true" className="shrink-0" />
+        </button>
       </div>
     </div>
   );

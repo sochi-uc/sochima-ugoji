@@ -134,6 +134,172 @@ body {
   }
 }
 
+/* Arrivals. The lead item moves most, supporting text least. Distance and delay differ on purpose. */
+@keyframes land {
+  from {
+    transform: translateY(26px);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--far, 36px));
+  }
+}
+@keyframes open-shot {
+  from {
+    clip-path: inset(14% 7% 0 7% round 1rem);
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.14;
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Above the fold: movement only, so the first paint is never held back. */
+.land {
+  animation: land 800ms var(--ease) var(--late, 0ms) backwards;
+}
+.wait {
+  opacity: 0;
+}
+.arrive {
+  animation: arrive 750ms var(--ease) var(--late, 0ms) backwards;
+}
+[data-in="soft"] {
+  --far: 16px;
+}
+[data-in="shot"].arrive [data-shot] {
+  animation: open-shot 1000ms var(--ease) var(--late, 0ms) backwards;
+}
+[data-in="shot"].arrive .settle {
+  animation: settle 1300ms var(--ease) var(--late, 0ms) backwards;
+}
+.spot-wait > span {
+  opacity: 0;
+}
+.spot-late:not(.spot-wait) > span {
+  --far: 0.5em;
+  animation: arrive 800ms var(--ease) backwards;
+}
+.spot-late:not(.spot-wait) > .spot {
+  animation-delay: 90ms;
+}
+
+/* Career line: draws itself as you read down it. */
+.career {
+  position: relative;
+}
+.career::before,
+.career::after {
+  content: "";
+  position: absolute;
+  inset: 0.8rem auto 2rem 5px;
+  width: 2px;
+  background: var(--color-line);
+}
+.career::after {
+  display: none;
+  background: var(--color-orange);
+  transform-origin: top;
+}
+.career > li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0.6rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  box-shadow: 0 0 0 5px var(--color-bg);
+}
+.progress {
+  display: none;
+  position: absolute;
+  inset: auto 14px -1px;
+  height: 2px;
+  background: var(--color-orange);
+  transform-origin: left;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .career::after {
+      display: block;
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 40% exit 10%;
+    }
+    .progress {
+      display: block;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Certificates: closed on load, native so it works by keyboard and page search. */
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 450ms var(--ease),
+    content-visibility 450ms allow-discrete;
+}
+.fold[open]::details-content {
+  block-size: auto;
+}
+.fold {
+  interpolate-size: allow-keywords;
+}
+.fan > span {
+  transition: transform 300ms var(--ease);
+  box-shadow: 0 0 0 3px var(--color-bg);
+}
+.fan > span + span {
+  margin-left: -2.6rem;
+}
+.fan > :nth-child(1) {
+  transform: rotate(-6deg);
+}
+.fan > :nth-child(3) {
+  transform: rotate(6deg);
+}
+summary:hover .fan > :nth-child(1) {
+  transform: translateX(-6px) rotate(-10deg);
+}
+summary:hover .fan > :nth-child(3) {
+  transform: translateX(6px) rotate(10deg);
+}
+@media print {
+  .wait,
+  .spot-wait > span {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot-wait > span {
+    opacity: 1;
+  }
+}
+
 /* Things that open over the page */
 html:has(dialog[open]) {
   overflow: hidden;

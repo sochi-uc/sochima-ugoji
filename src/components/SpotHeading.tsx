@@ -17,7 +17,7 @@ export function SpotHeading({ as: Tag = "h2", top, bottom, id, className = "" }:
   useEffect(() => {
     const el = heading.current;
     if (!el) return;
-    if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add("spot-wait");
+    if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add("spot-wait", "spot-late");
     const seen = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;

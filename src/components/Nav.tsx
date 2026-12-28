@@ -8,8 +8,8 @@ const items = [
   { id: "home", label: "Home", Icon: House },
   { id: "projects", label: "Projects", Icon: FolderOpen },
   { id: "experience", label: "Experience", Icon: Briefcase },
-  { id: "certificates", label: "Certificates", Icon: Award },
   { id: "tools", label: "Tools", Icon: Wrench },
+  { id: "certificates", label: "Certificates", Icon: Award },
   { id: "contact", label: "Contact", Icon: Mail },
 ];
 
@@ -34,6 +34,7 @@ export function Nav({ fixed }: { fixed?: string }) {
       aria-label="Main"
       className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 rounded-2xl border border-line bg-panel p-1 shadow-[0_12px_40px_rgb(10_8_5/0.6)] lg:bottom-auto lg:top-5"
     >
+      <span aria-hidden="true" className="progress" />
       <ul className="flex">
         {items.map(({ id, label, Icon }) => {
           const on = active === id;
