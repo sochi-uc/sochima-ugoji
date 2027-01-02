@@ -34,8 +34,11 @@ Who I am and proof, projects, experience, toolkit, certificates, contact. The fi
 ## Motion
 `data-in` brings an element in when it reaches the screen (`src/components/Motion.tsx`, styles in `globals.css`). Values: none for a normal rise, `soft` for short text, `shot` for project pictures, which open up like a shutter. Only things below the fold are hidden, and only by script, so the page is complete without it. Above the fold moves but never fades, to keep the first paint fast. Menu tabs keep a fixed width and only the highlight slides, so the bar never jumps. The line in the menu and the one beside the jobs follow the scroll. Resting a mouse on a project plays its demo. Reduced motion turns all of it off.
 
+## Project images
+`public/thumbs/<slug>.webp`, 1600 x 1000. One set: a studio scene in the site's orange, cream and black, soft light from the upper left, and one physical idea that says what the project does. Providus is a roller that irons a raw export into a report. Finance OS is three kinds of money on one screen. Accrue is a balance resting on zero. FlowDesk is a task moved by Alt and an arrow key. Project Aura is three messages that matter among many that don't. TEDxCovenant University is the site's own 3D hall. The Finance OS and FlowDesk screens are the real apps with sample data. Use a new file name when an image changes, because browsers keep the old one.
+
 ## Demos
-`public/demos/<slug>.mp4` is the recording and `.webp` is the project image. The steps in `src/data/projects.ts` are timed to the recording, so change both together. Each demo says what it is:
+`public/demos/<slug>.mp4` is the recording. The steps in `src/data/projects.ts` are timed to the recording, so change both together. Each demo says what it is:
 - Finance OS and FlowDesk: the running apps with sample data. TEDx: the live site.
 - Accrue: live requests to the running API, shown on a page made for the demo.
 - Providus: real output from the formatter on a made-up file, shown on a page made for the demo.

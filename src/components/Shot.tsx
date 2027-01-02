@@ -27,7 +27,7 @@ export function Shot({ slug, alt, wide }: { slug: string; alt: string; wide: boo
       onClick={leave}
     >
       <Image
-        src={`/demos/${slug}.webp`}
+        src={`/thumbs/${slug}.webp`}
         alt={alt}
         fill
         sizes={wide ? "(min-width: 1024px) 730px, 92vw" : "(min-width: 1024px) 400px, (min-width: 640px) 45vw, 92vw"}

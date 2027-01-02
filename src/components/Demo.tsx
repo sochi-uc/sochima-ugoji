@@ -43,7 +43,7 @@ export function Demo({ project }: { project: Project }) {
         <video
           ref={video}
           src={`/demos/${project.slug}.mp4`}
-          poster={`/demos/${project.slug}.webp`}
+          poster={`/thumbs/${project.slug}.webp`}
           muted
           loop
           playsInline

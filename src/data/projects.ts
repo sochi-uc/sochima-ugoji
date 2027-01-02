@@ -10,7 +10,7 @@ export type Project = {
   fresh: { title: string; body: string };
   built: string[];
   decisions: { title: string; body: string }[];
-  /** Describes the still in public/demos/<slug>.webp. */
+  /** Describes the still in public/thumbs/<slug>.webp. */
   alt: string;
   /** public/demos/<slug>.mp4. Steps are [seconds, caption] and match the recording. */
   demo: { seconds: number; source: string; steps: [number, string][] };
@@ -41,7 +41,7 @@ export const projects: Project[] = [
       { title: "Uploads are not trusted", body: "Files are capped at 50 MB, checked by the signature inside them and refused if they carry macros." },
       { title: "Every request can be traced", body: "Each request gets an ID in the logs, so one failed report can be followed from start to finish. 88 tests guard the output." },
     ],
-    alt: "A raw export with cut-off text and timestamps becomes a finished report with a gold header, risk colours and clean dates",
+    alt: "A black roller passes over a crumpled raw export and leaves a clean report behind it, with a gold header, risk colours and tidy dates",
     demo: {
       seconds: 18.3,
       source: "Real output from the service, run on a made-up file. No client data appears on this site.",
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       { title: "No half-applied trades", body: "Each trade changes shares and cash in one save. Two buys at the same moment can’t both spend the same balance." },
       { title: "Denied by default", body: "Every query is limited to its owner, and scripts can be given read-only keys. 207 tests cover the money rules and the security." },
     ],
-    alt: "Finance OS investments page listing US and Nigerian shares with units, price, value and return",
+    alt: "The Finance OS overview showing a sample net worth in naira, with three cards for naira, dollars and shares resting on it",
     demo: {
       seconds: 24.2,
       source: "Recorded from the running app, with its built-in sample portfolio.",
@@ -111,7 +111,7 @@ export const projects: Project[] = [
       { title: "Interest pays once a day", body: "The database allows one payment per investment per day. The job can run hourly, at startup or by hand and still pay each day exactly once." },
       { title: "The ledger is tested as a whole", body: "31 tests run against it, including one that adds up every posting and expects zero." },
     ],
-    alt: "Ada sends Tobi 5,000 naira. The ledger shows minus 5,000 for Ada, plus 5,000 for Tobi and a sum of zero",
+    alt: "A level balance. Ada sends minus 5,000 naira on one side, Tobi gets plus 5,000 on the other, and it rests on a zero",
     demo: {
       seconds: 17.7,
       source: "Live requests to the running API, with test accounts. The balances and ledger are read back from it.",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
       { title: "Security with proof", body: "Strict cookies, protection against forged requests and rate limits, with 33 tests behind them." },
       { title: "People can leave", body: "Removing a teammate unassigns their tasks. Nothing they worked on is deleted." },
     ],
-    alt: "FlowDesk board with tasks in the backlog, to do, in progress and review columns",
+    alt: "The FlowDesk board with one task lifted between columns, and two large keys in front of it: Alt and the right arrow",
     demo: {
       seconds: 17.2,
       source: "Recorded from the running app, with example tasks.",
@@ -181,7 +181,7 @@ export const projects: Project[] = [
       { title: "Models can be swapped", body: "Gemini, Groq and any OpenAI-compatible service sit behind one interface, so changing provider is a setting." },
       { title: "One owner", body: "The bot checks the Telegram user ID and answers only me." },
     ],
-    alt: "Five group chat messages on the left, three kept and two skipped, become one short morning digest on the right",
+    alt: "Rows of dark, unreadable chat messages with three orange ones raised above them: Truss up at 8am, .NET patch is out, Two mics short",
     demo: {
       seconds: 18,
       source: "An illustrated walkthrough with made-up messages. My real chats stay private.",
@@ -216,7 +216,7 @@ export const projects: Project[] = [
       { title: "The 3D engine sits outside React", body: "React handles the interface and the engine handles every frame, so neither slows the other down." },
       { title: "Motion is optional", body: "Visitors who ask their device for less motion skip the fly-through and go straight to the hall." },
     ],
-    alt: "The 3D auditorium stage with TEDx letters, a red carpet, stage lights and a talk title on the screen",
+    alt: "The 3D auditorium seen from the seats: TEDx letters, a round red carpet, coloured stage lights and a past talk on the screen",
     demo: {
       seconds: 25.1,
       source: "Recorded on the live site.",

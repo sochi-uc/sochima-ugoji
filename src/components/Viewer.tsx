@@ -213,7 +213,7 @@ function ProjectView({ project, onNext, onContact }: { project: Project; onNext:
       <div className="mt-10 grid gap-5 border-t border-line pt-8 sm:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
         <button type="button" onClick={onNext} className="group flex items-center gap-5 rounded-3xl bg-line p-4 text-left transition-colors hover:bg-ink hover:text-bg">
           <span className="relative block aspect-[8/5] w-28 shrink-0 overflow-hidden rounded-xl sm:w-44">
-            <Image src={`/demos/${next.slug}.webp`} alt="" fill sizes="180px" className="object-cover" />
+            <Image src={`/thumbs/${next.slug}.webp`} alt="" fill sizes="180px" className="object-cover" />
           </span>
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-semibold">Next project</span>
