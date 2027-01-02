@@ -87,27 +87,6 @@ body {
   }
 }
 
-.rows {
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-}
-.row-track {
-  display: flex;
-  width: max-content;
-  animation: slide var(--time) linear infinite;
-}
-.row-back .row-track {
-  animation-direction: reverse;
-}
-.rows:hover .row-track,
-.rows[data-paused="true"] .row-track {
-  animation-play-state: paused;
-}
-@keyframes slide {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -119,18 +98,6 @@ body {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .rows {
-    mask-image: none;
-  }
-  .row-track {
-    width: auto;
-  }
-  .row-track > ul {
-    flex-wrap: wrap;
-  }
-  .row-track > ul[aria-hidden="true"] {
-    display: none;
   }
 }
 

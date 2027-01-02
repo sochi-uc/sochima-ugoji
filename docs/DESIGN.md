@@ -7,7 +7,7 @@
 Written from scratch in Next.js. Considered and passed on: remixing the free Sawad Framer template (tied to Framer, looks like every other copy, no code to show) and restoring the July 2026 site (different look, half-finished redesign).
 
 - Layout idea from sawad.framer.website: profile card that stays put, icon menu, two-tone headings, two large link blocks.
-- Tool rows with a filter, after aayushbharti.in. Footer after hafiq.dev.
+- Toolkit listed by area and standing still. It began as moving rows after aayushbharti.in; feedback was that constant motion is hard to read. Footer after hafiq.dev.
 - Own idea: a follow spot lights the dim half of each heading. Sochima runs stage lighting.
 
 ## Colour
@@ -23,7 +23,7 @@ Warm black, cream and one accent, orange. Orange marks what to press or look at.
 - Providus Bank is named (Sochima's call). Its page has no client data or screenshots, and its example is labelled as made up.
 - No WhatsApp, phone number or blog. The public CV has the phone number removed.
 - The event is written TEDxCovenant University.
-- No em dashes in copy. Reduced motion turns off the spotlight sweep and the moving rows.
+- No em dashes in copy. Reduced motion turns off the spotlight sweep.
 
 ## One page
 Projects, certificates and the CV open over the home page in `src/components/Viewer.tsx`. Each has its own address (`/projects/accrue`, `/certificates/autocad`, `/cv`), so links can be shared and the back button closes the pop-up. Any link with `data-view` opens this way.
@@ -32,7 +32,7 @@ Projects, certificates and the CV open over the home page in `src/components/Vie
 Who I am and proof, projects, experience, toolkit, certificates, contact. The first and last projects run full width. Experience links to the matching demo. Every project pop-up ends with the next project and a way to get in touch. Certificates are closed on load (Sochima's call) and open from their button or the Certificates tab.
 
 ## Motion
-`data-in` brings an element in when it reaches the screen (`src/components/Motion.tsx`, styles in `globals.css`). Values: none for a normal rise, `soft` for short text, `shot` for project pictures, which open up like a shutter. Only things below the fold are hidden, and only by script, so the page is complete without it. Above the fold moves but never fades, to keep the first paint fast. The line in the menu and the one beside the jobs follow the scroll. Resting a mouse on a project plays its demo. Reduced motion turns all of it off.
+`data-in` brings an element in when it reaches the screen (`src/components/Motion.tsx`, styles in `globals.css`). Values: none for a normal rise, `soft` for short text, `shot` for project pictures, which open up like a shutter. Only things below the fold are hidden, and only by script, so the page is complete without it. Above the fold moves but never fades, to keep the first paint fast. Menu tabs keep a fixed width and only the highlight slides, so the bar never jumps. The line in the menu and the one beside the jobs follow the scroll. Resting a mouse on a project plays its demo. Reduced motion turns all of it off.
 
 ## Demos
 `public/demos/<slug>.mp4` is the recording and `.webp` is the project image. The steps in `src/data/projects.ts` are timed to the recording, so change both together. Each demo says what it is:
